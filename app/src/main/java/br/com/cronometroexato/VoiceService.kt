@@ -52,12 +52,13 @@ class VoiceService : Service(), RecognitionListener {
     private fun parseSeconds(s: String): Long? {
         if (!s.contains("cronômetro") && !s.contains("cronometro")) return null
         val n = Regex("\\d+").find(s)?.value?.toLongOrNull() ?: return null
-        return when {
-            s.contains("hora") -> n * 3600
-            s.contains("minuto") -> n * 60
+        val seconds: Long = when {
+            s.contains("hora") -> n * 3600L
+            s.contains("minuto") -> n * 60L
             s.contains("segundo") -> n
-            else -> null
-        }.takeIf { it in 1..86400 }
+            else -> return null
+        }
+        return seconds.takeIf { it in 1L..86400L }
     }
 
     override fun onError(error: Int) {
